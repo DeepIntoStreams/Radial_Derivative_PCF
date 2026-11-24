@@ -1,0 +1,154 @@
+{
+  "description": "Recorded OU normalized-bounded experiment underlying the numerical results.",
+  "source_file": "normalized bounded.csv",
+  "source_file_sha256": "4b40d4a6dd71fa804c42ba492b6cfc765426dde67732849837e35dc2793a18b8",
+  "number_of_runs": 45,
+  "repetitions": 5,
+  "models": [
+    "PCFD",
+    "OPCFD",
+    "RPCFD",
+    "Jet-1",
+    "Jet-2",
+    "FD-Jet-1",
+    "MS-1",
+    "MS-2",
+    "MS-3"
+  ],
+  "environment": {
+    "angular_velocity": "0.2",
+    "dimension": "2",
+    "horizon": "1",
+    "increments": "32",
+    "input_size": "3",
+    "mean_reversion": "2",
+    "name": "ou",
+    "time_convention": "(i+1)/(increments+1), i=0,...,increments; no prepended origin"
+  },
+  "protocol": {
+    "alpha": 0.05,
+    "batch_size": 1024,
+    "feature_batch_size": 256,
+    "num_permutations": 500,
+    "num_tests": 20,
+    "steps": 500,
+    "test_pool_size": 10000,
+    "test_size": 200,
+    "train_size": 10000,
+    "validation_size": 1024
+  },
+  "recorded_software": {
+    "device": "cuda",
+    "numpy": "1.26.4",
+    "python": "3.12.3",
+    "torch": "2.6.0+cu124",
+    "torch_threads": "128"
+  },
+  "checkpoint_selection": "Maximum regularized standardized validation score after each update; earliest iterate on ties.",
+  "test_rule": "Observed squared feature-mean distance strictly exceeds the numpy.quantile(..., 0.95) threshold from 500 balanced permutations.",
+  "rate_definition": "P/Q rejection frequency is power; Q1/Q2 rejection frequency is type I error. Each rate uses 20 tests per fitted critic.",
+  "aggregation": "Mean and sample standard deviation (ddof=1) of the five per-critic frequencies. These are not standard errors or confidence intervals.",
+  "derivative_parameterization": {
+    "models": [
+      "Jet-1",
+      "Jet-2",
+      "FD-Jet-1",
+      "MS-1",
+      "MS-2",
+      "MS-3"
+    ],
+    "normalize_directions": true,
+    "bound_scales": true,
+    "scale_lower_bound": 0.1,
+    "scale_upper_bound": 0.9,
+    "initial_scale": 0.5
+  },
+  "baseline_parameterization": {
+    "models": [
+      "PCFD",
+      "OPCFD",
+      "RPCFD"
+    ],
+    "normalize_directions": false,
+    "bound_scales": false
+  },
+  "learning_rates": {
+    "PCFD": 0.05,
+    "OPCFD": 0.05,
+    "RPCFD": 0.5,
+    "Jet-1": 0.05,
+    "Jet-2": 0.05,
+    "FD-Jet-1": 0.05,
+    "MS-1": 0.05,
+    "MS-2": 0.05,
+    "MS-3": 0.05
+  },
+  "seeds": {
+    "1": {
+      "train_data": 4276081937,
+      "validation_data": 3456529630,
+      "test_data": 1551666671,
+      "initialization": 2453147242,
+      "training": 580613192,
+      "testing": 278297132
+    },
+    "2": {
+      "train_data": 4093420935,
+      "validation_data": 2462321549,
+      "test_data": 929490952,
+      "initialization": 1140456637,
+      "training": 194899830,
+      "testing": 2240458866
+    },
+    "3": {
+      "train_data": 2081522593,
+      "validation_data": 3623623934,
+      "test_data": 2505941190,
+      "initialization": 679037095,
+      "training": 4033003435,
+      "testing": 3715587276
+    },
+    "4": {
+      "train_data": 3071585206,
+      "validation_data": 2927692256,
+      "test_data": 1989149516,
+      "initialization": 1069864955,
+      "training": 879331946,
+      "testing": 1713760292
+    },
+    "5": {
+      "train_data": 2873108230,
+      "validation_data": 755946304,
+      "test_data": 3554034937,
+      "initialization": 3700616949,
+      "training": 1186958816,
+      "testing": 99282307
+    }
+  },
+  "original_numerical_source_sha256": {
+    "environments/base.py": "94a116b1af969a9782c7fbee545027db0da55eb15d04569a15d3515b91604fbc",
+    "environments/ou.py": "6dc586fe875b48228864052f1ad08d5d4be7440368f9f39f847a525a21f746d2",
+    "experiments/protocol.py": "82610df04eadd92b3812ca6617c5c86e78c6dee48451908ccb8acff8c987c6d7",
+    "models/_derivatives.py": "845288d0e1ef3fcba21cc5fa52e4b8a30f2251917ffe287b8cfeec8cd8517237",
+    "models/_development.py": "664a9ef5c952acb8b1627bd8c8d255a6e9b821be4e54db697e9924632da34427",
+    "models/_projections.py": "d6236654196cffd4c586bede9f0a02ba6b628d499ac3facda4fb37c8730bfdc7",
+    "models/pcfd.py": "c72dae5a698cffe7460d8adf19bad3380c3b7a8bdb52916c4f83f3b8476431e3",
+    "models/opcfd.py": "8800d02d5e279c91088a857acdbd232c060fe9a93a527e43cc87643738524d90",
+    "models/rpcfd.py": "a96648949fae234da68a7b06a598c5eb05ae5e46e7791cdcaf1b0dddb390a961",
+    "models/jet1.py": "f69be0baa80bec72ad9432a3ad7786edd7373351d68f2425b6bf4c05233bf10d",
+    "models/jet2.py": "a55bab20a56480e3c1c02e73baf3c3913cc0cf6a48f7621bf3e55e24ce2f55d7",
+    "models/fd_jet1.py": "6cb0dc5bfa3ea8a424eb8ece85deb76c7d82d79a284d416ed35470857eb36462",
+    "models/ms1.py": "b2f0d95151f0fdf5093d074baa334b0f40aaf57f441e77ae56f20fd08eafa724",
+    "models/ms2.py": "64e04ebad0bbfe9f95fe6f697fd09bb407c11aff9f84ae380c2877bb0067ba8c",
+    "models/ms3.py": "980fc7c290ced2076e5434ec0d2b2494f6c2045e1d4379bb1d35b2e291f58507"
+  },
+  "available_reference_artifacts": [
+    "Per-critic metrics, experiment settings, seeds, numerical source hashes"
+  ],
+  "unavailable_reference_artifacts": [
+    "Fitted checkpoints",
+    "Individual permutation-test decisions",
+    "Training trajectories"
+  ],
+  "derived_configuration_fields": "Scale limits 0.1 and 0.9 and midpoint initialization 0.5 follow the fixed bounded-scale parameterization in the manuscript; these three settings are not separate columns in the original export."
+}

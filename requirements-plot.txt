@@ -1,0 +1,2 @@
+# Optional dependency for plot_results.py.
+matplotlib>=3.8,<4
